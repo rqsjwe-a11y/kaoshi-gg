@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c66">
+<title>陇原招考 · 甘肃公职与央国企招聘聚合</title>
+<meta name="description" content="甘肃省政府单位、事业单位、央国企招聘公告聚合：招聘条件、岗位、报名时间、考试时间、岗位表、原公告与报名入口。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c66'/%3E%3Ctext x='32' y='44' font-size='36' font-family='serif' text-anchor='middle' fill='%23f6e7c8'%3E陇%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#list">跳到公告列表</a>
+
+<header class="hero">
+  <div class="hero-deco" aria-hidden="true">
+    <svg viewBox="0 0 1200 420" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0f5c66"/><stop offset="1" stop-color="#083b44"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="420" fill="url(#g1)"/>
+      <g opacity=".16" fill="none" stroke="#f3e6cd" stroke-width="1.2">
+        <circle cx="1010" cy="90" r="120"/><circle cx="1010" cy="90" r="86"/><circle cx="1010" cy="90" r="54"/>
+        <path d="M890 300 q60-70 120 0 t120 0"/><path d="M890 330 q60-70 120 0 t120 0"/>
+        <path d="M-40 360 q80-90 160 0 t160 0 t160 0"/>
+      </g>
+      <g opacity=".10" fill="#f3e6cd">
+        <path d="M120 300 l30-60 30 60z"/><path d="M180 300 l30-60 30 60z"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div class="topbar">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">陇</span>
+        <div class="brand-text">
+          <strong>陇原招考</strong>
+          <small>甘肃公职 · 事业单位 · 央国企</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="bellBtn" type="button" title="关注提醒">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15V10a6 6 0 1 0-12 0v5l-2 3h16z"/><path d="M10 21h4"/></svg>
+          <span class="icon-btn-label">提醒</span>
+          <span class="bell-badge" id="bellBadge" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="favBtn" type="button" aria-pressed="false" title="只看我的收藏">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 6.2 21l1.5-6.6L2.5 9.8l6.8-.6L12 3l2.7 6.2 6.8.6-5.2 4.6L17.8 21z"/></svg>
+          <span class="icon-btn-label">收藏</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" title="切换深浅色">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+          <span class="icon-btn-label">主题</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <h1>甘肃招聘，一处看全</h1>
+      <p>省直与市州事业单位、人才引进、在甘央企国企。<b>招聘条件、岗位、报名与考试时间、岗位表、原公告、报名入口</b>逐条列清，没有的信息不占版面。</p>
+    </div>
+
+    <div class="searchbar" role="search">
+      <svg class="searchbar-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off"
+             placeholder="搜单位、地区、岗位、专业" aria-label="搜索公告（单位、地区、岗位、专业）">
+      <button class="searchbar-clear" id="qClear" type="button" hidden aria-label="清空搜索">✕</button>
+      <kbd class="searchbar-kbd">/</kbd>
+    </div>
+
+    <dl class="stats" id="stats">
+      <div><dt>公告</dt><dd data-stat="total">—</dd></div>
+      <div><dt>招聘人数</dt><dd data-stat="people">—</dd></div>
+      <div><dt>正在报名</dt><dd data-stat="open">—</dd></div>
+      <div><dt>可看岗位表</dt><dd data-stat="kinds">—</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="filterbar" id="filterbar">
+  <div class="wrap filterbar-inner">
+    <div class="chips" id="typeChips" role="group" aria-label="按单位类型筛选"></div>
+    <div class="filterbar-right">
+      <label class="select">
+        <span>地区</span>
+        <select id="regionSel"><option value="">全部</option></select>
+      </label>
+      <label class="select">
+        <span>排序</span>
+        <select id="sortSel">
+          <option value="recent">最新发布</option>
+          <option value="people">招聘人数最多</option>
+          <option value="deadline">报名截止最近</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+
+
+<div class="alertstrip" id="alertStrip" hidden>
+  <span class="as-dot" aria-hidden="true"></span>
+  <p id="alertText"></p>
+  <button class="as-btn" id="alertOpen" type="button">查看</button>
+  <button class="as-close" id="alertClose" type="button" aria-label="忽略本次提醒">✕</button>
+</div>
+
+<section class="rails" id="rails" aria-label="报名提示">
+  <div class="rail rail-urgent" id="railSoon" hidden>
+    <div class="rail-head">
+      <h2><span class="dot" data-s="soon"></span>即将截止</h2>
+      <span class="rail-count" id="railSoonCount"></span>
+    </div>
+    <div class="rail-track" id="railSoonTrack"></div>
+  </div>
+  <div class="rail" id="railOpen" hidden>
+    <div class="rail-head">
+      <h2><span class="dot" data-s="open"></span>正在报名</h2>
+      <span class="rail-count" id="railOpenCount"></span>
+    </div>
+    <div class="rail-track" id="railOpenTrack"></div>
+  </div>
+  <div class="rail" id="railWait" hidden>
+    <div class="rail-head">
+      <h2><span class="dot" data-s="wait"></span>即将开始报名</h2>
+      <span class="rail-count" id="railWaitCount"></span>
+    </div>
+    <div class="rail-track" id="railWaitTrack"></div>
+  </div>
+</section>
+
+<main class="wrap main">
+  <div class="resultline">
+    <p id="resultCount" aria-live="polite">正在加载…</p>
+    <button class="linkbtn" id="resetBtn" type="button" hidden>清除筛选</button>
+  </div>
+
+  <div class="grid" id="list"></div>
+
+  <div class="empty" id="empty" hidden>
+    <div class="empty-icon" aria-hidden="true">◎</div>
+    <h2>没有匹配的公告</h2>
+    <p>换个关键词，或清除筛选条件试试。</p>
+    <button class="btn btn-ghost" id="emptyReset" type="button">清除全部筛选</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-note">
+      本站为公开信息聚合，内容摘自各招聘单位发布的公告原文（含甘肃中公教育网转载页）。
+      <b>报考请以原公告为准</b>；如公告与本页不一致，以原公告、岗位表及主管部门解释为准。
+    </p>
+    <p class="footer-meta"><span id="builtAt">数据更新：—</span> · 共 <span id="footCount">0</span> 条公告 · 静态页面，无需登录</p>
+  </div>
+</footer>
+
+<!-- 详情面板 -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-handle" id="sheetHandle" aria-hidden="true"><span></span></div>
+  <header class="sheet-head">
+    <div class="sheet-tags" id="sheetTags"></div>
+    <h2 id="sheetTitle"></h2>
+    <p class="sheet-sub" id="sheetSub"></p>
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="关闭">✕</button>
+  </header>
+  <div class="sheet-body" id="sheetBody"></div>
+  <footer class="sheet-foot" id="sheetFoot"></footer>
+</section>
+
+<div class="scrim" id="wScrim" hidden></div>
+<section class="sheet" id="watchSheet" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
+  <div class="sheet-handle" id="wHandle" aria-hidden="true"><span></span></div>
+  <header class="sheet-head">
+    <div class="sheet-tags"><span class="badge" style="background:var(--brand-soft);color:var(--brand-deep)">关注提醒</span></div>
+    <h2 id="wTitle">我关注的单位</h2>
+    <p class="sheet-sub" id="wSub">关注后，这些单位一发公告就会在这里提醒你</p>
+    <button class="sheet-close" id="wClose" type="button" aria-label="关闭">✕</button>
+  </header>
+  <div class="sheet-body" id="wBody"></div>
+  <footer class="sheet-foot" id="wFoot"></footer>
+</section>
+<div class="toast" id="toast" hidden></div>
+
+<script src="data.js"></script>
+<script>window.addEventListener("error",function(e){var el=document.getElementById("resultCount");if(el)el.textContent="JS错误: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno;});</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
